@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Курганский областной суд</title>
+
+    <!-- Фавиконка -->
+    <link rel='shortcut icon' href='media/логотип.svg' type='image/x-icon'>
+
+    <!-- Подключение Бутстрап -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Подключение css -->
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+
+<body>
+
+    <!--Шапка-->
+    <header>
+        <a href="index.html" class="logo"><img src="media/логотип.svg" alt="лого"><H1>Курганский областной суд</H1></a>
+        <nav>
+            <a href="pages/info.html">О суде</a>
+            <a href="pages/yslugi.html">Услуги</a>
+            <a href="pages/news.html">Новости</a>
+            <a href="pages/contacts.html">Контакты</a>
+        </nav>
+        <div>
+            <a href="https://vk.ru/id759654655"><img src="media/vkk.png" alt="Вк"></a>
+            <a href="https://max.ru/id4501009940_gos"><img src="media/max.svg" alt="Макс"></a>
+        </div>
+    </header>
+
+    <!-- Контент -->
+    <main>
+
+        <!-- Баннер -->
+        <div class="banner">
+
+            <!-- Слайдер -->
+            <div id="carousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="media/banner.webp" class="d-block w-100" alt="Фото суда">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="media/banner2.jpg" class="d-block w-100" alt="Фото суда">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="media/banner3.jpg" class="d-block w-100" alt="Фото суда">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Заголовок/SEO -->
+            <div class="right">
+                <div class="head">
+                <h5>Правосудие в Курганской области</h5>
+                <p>решения, приём граждан, электронные сервисы — в одном месте</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Блок со статистикой -->
+        <div id="stats" class="stats">
+            <h2>Суд в цифрах</h2>
+            <div class="inner">
+
+                <div class="card_num">
+                    <b class="number" data-count="2417">0</b>
+                    <span class="label">Дел рассмотрено за 2026 год</span>
+                    <span class="line" aria-hidden="true"></span>
+                </div>
+
+                <div class="card_num">
+                    <b class="number" data-count="96">0</b>
+                    <span class="label">В процессуальные сроки</span>
+                    <span class="line" aria-hidden="true"></span>
+                </div>
+
+                <div class="card_num">
+                    <b class="number" data-count="1104">0</b>
+                    <span class="label">Заседания с видеоконференц-связью</span>
+                    <span class="line" aria-hidden="true"></span>
+                </div>
+
+                <div class="card_num">
+                    <b class="number" data-count="12340">0</b>
+                    <span class="label">Обращений через Госуслуги</span>
+                    <span class="line" aria-hidden="true"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Услуги -->
+        <h2>Услуги</h2>
+        <div class="ysl">
+            <div class="cards">
+                <img src="media/1ys.svg" alt="Приём исковых заявлений">
+                <h3>Приём исковых заявлений</h3>
+            </div>
+            <div class="cards">
+                <img src="media/2ysl.svg" alt="Выдача копий решений">
+                <h3>Выдача копий решений</h3>
+            </div>
+            <div class="cards">
+                <img src="media/3ysl.svg" alt="Ознакомление с делом">
+                <h3>Ознакомление с делом</h3>
+            </div>
+            <div class="cards">
+                <img src="media/4ysl.svg" alt="Госпошлина и реквизиты">
+                <h3>Госпошлина и реквизиты</h3>
+            </div>
+            <div class="cards">
+                <img src="media/5ysl.svg" alt="Приём граждан">
+                <h3>Приём граждан</h3>
+            </div>
+            <div class="cards">
+                <img src="media/6ysl.svg" alt="Электронное обращение">
+                <h3>Электронное обращение</h3>
+            </div>
+        </div>
+        <a href="pages/yslugi.html" class="btn">Подробнее</a>
+
+        <!-- Новости -->
+        <div class="new">
+            <div class="h">
+                <h2>Последние новости в суде</h2><br>
+                <a href="pages/news.html" class="btn">Все новости</a>
+            </div>
+            <div class="cards">
+                <div class="left">
+                    <img src="media/news_2.webp" alt="новость1">
+                    <p class="date">27.10.2026</p>
+                    <h3>Назначение мирового судьи</h3>
+                </div>  
+                <div class="list">
+                    <p>26.10.2026 <br>Суд вынес обвинительный приговор за незаконую охоту</p>
+                    <p>23.10.2026 <br>Итоги заседания квалификационной коллегии судей</p>
+                    <p>22.10.2026 <br>Приговор за превышение должностных полномочий и получение взятки</p>
+                </div> 
+            </div>
+            
+              
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="centr">   
+            <img src="media/map.png" alt="" class="map">
+            <a href="index.html" class="logo"><img src="media/логотип.svg" alt="лого"><br><br><H1>Курганский областной суд</H1></a>
+            <div class="cards"><p><br>640002, Курганская обл., г. Курган, ул. М. Горького, д. 78 <br><br>Тел.: (3522) 46-39-29 , 42-99-10 (ф.) <br><br>oblsud.krg@sudrf.ru</p></div>
+        </div>
+        <p class="sdw">2026 "Государственная автоматизированная система Российской Федерации «Правосудие»"</p>
+    </footer>
+
+    <!-- Подключение файла для анимации цифр -->
+    <script src="js/script.js" defer></script>
+
+    <!-- Подключение Бутстрап -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -174,8 +174,7 @@ header{
         width: 92px;
 
         img{
-            width: 50px;
-            height: 50px;
+            width: 44px; height: 44px; max-width: none;
         }
     }
     
@@ -780,9 +779,390 @@ footer{
 
 
 
+/* ============================================================
+   АДАПТИВ v3 — бургер-меню, резиновая сетка, мобильная типографика.
+   Важно: селекторы секций начинаются с main, чтобы выигрывать
+   у вложенных правил базового стиля по специфичности.
+   ============================================================ */
 
+/* Страховка от горизонтального скролла
+   (в базовом стиле у hr отрицательный отступ справа) */
+html, body { overflow-x: clip; }
+img { max-width: 100%; }
 
+/* ---------- Бургер-меню: на десктопе скрыто ---------- */
 
+.burger-toggle {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
 
+header .burger {
+    display: none;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
 
+header .burger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--color-card);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
 
+header .burger:hover { background-color: rgba(255, 255, 255, 0.08); }
+
+header .burger-toggle:checked ~ .burger span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+header .burger-toggle:checked ~ .burger span:nth-child(2) { opacity: 0; }
+header .burger-toggle:checked ~ .burger span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+/* ---------- <=1280: ноутбуки и небольшие мониторы ---------- */
+@media (max-width: 1280px) {
+    /* Шапка */
+    header {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        padding: 0 32px;
+        column-gap: 8px;
+    }
+    header .logo {
+        width: auto;
+        grid-template-columns: 48px minmax(0, 1fr);
+        column-gap: 10px;
+    }
+    header .logo h1 { width: auto; height: auto; font-size: 23px; padding: 4px 0; }
+    header nav { padding-right: 0; white-space: nowrap; }
+    header nav a { font-size: 16px; padding: 12px 10px; }
+    header div { width: auto; column-gap: 6px; }
+    header div img { width: 40px; height: 40px; }
+
+    /* Баннер: колонки в стопку, текст влево */
+    main .banner {
+        grid-template-columns: minmax(0, 1fr);
+        margin-bottom: 56px;
+    }
+    main .banner .head {
+        display: block;
+        text-align: left;
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px 32px 16px;
+        box-sizing: border-box;
+    }
+    main .banner h5 { font-size: 30px; text-align: left; }
+    main .banner p { font-size: 17px; text-align: left; }
+    main .banner .carousel img {
+        height: auto;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 0 0 64px 0;
+    }
+
+    hr { margin: 24px 32px; }
+
+    /* Статистика: 4 -> 2 колонки */
+    main .stats { padding: 44px 32px; margin-bottom: 56px; }
+    main .stats .inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    main .stats .card_num { padding: 20px 12px 28px; }
+    main .stats .number { width: 116px; height: 116px; font-size: 28px; margin-bottom: 14px; }
+    main .stats .label { font-size: 15px; }
+
+    /* Услуги на главной: 3 -> 2 */
+    main .ysl { margin: 0 32px 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    main .ysl .cards { padding: 20px; }
+    main .ysl .cards h3 { font-size: 18px; }
+    main .ysl .cards p { font-size: 15px; }
+    main .ysl .cards img { width: 52px; height: 52px; margin-bottom: 16px; }
+
+    /* Новости на главной */
+    main .new { padding: 56px 32px; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    main .new .h { text-align: center; }
+    main .new .cards { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px; }
+    main .new .cards img { height: auto; aspect-ratio: 16 / 9; }
+    main .new .cards .date { padding-top: 12px; }
+
+    /* О суде */
+    main .about div {
+        width: auto;
+        max-width: 900px;
+        box-sizing: border-box;
+        padding: 0 32px;
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 24px;
+    }
+    main .about p { font-size: 17px; line-height: 1.55; }
+    main .img_line {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        height: auto;
+        padding: 0 32px;
+        gap: 14px;
+    }
+    main .img_line img { height: auto; aspect-ratio: 4 / 3; }
+
+    /* Важные даты */
+    main .data { margin: 56px 32px 0; padding-bottom: 56px; }
+    main .data .time { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    main .data .time .cards { padding: 18px; }
+    main .data .time .cards h3 { font-size: 22px; }
+    main .data .time .cards p { font-size: 15px; }
+    main .data .time .cards img { width: 52px; height: 52px; margin-bottom: 16px; }
+
+    /* Услуги (страница): 3 -> 2 */
+    main .yslugi { margin: 0 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    main .yslugi .cards { padding: 24px 20px 14px; }
+    main .yslugi .cards h3 { font-size: 21px; padding-right: 52px; }
+    main .yslugi .cards h4 { font-size: 17px; }
+    main .yslugi .cards p { font-size: 15px; }
+
+    /* Новости (страница): 3 -> 2 */
+    main .news_list { padding: 0 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    main .news_list .cards { padding: 18px; }
+    main .news_list .cards img { height: auto; aspect-ratio: 16 / 9; }
+    main .news_list .cards h3 { font-size: 17px; }
+
+    /* Контакты */
+    main .tel { margin: 0 32px; padding: 32px 0 56px; }
+    main .tel .time { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    main .tel .time .cards { padding: 18px; }
+    main .tel .time .cards h3 { font-size: 21px; }
+    main .tel .time .cards p { font-size: 16px; }
+
+    /* Расписание */
+    main .rasp { width: auto; max-width: 440px; }
+    main .rasp .raspisanie { width: 100%; }
+
+    /* Подвал: логотип сверху, карта ниже, адрес карточкой */
+    footer { padding: 28px 32px 4px; }
+    footer div { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    footer .logo { order: 1; width: auto; }
+    footer .logo h1 { width: auto; height: auto; font-size: 24px; }
+    footer .map { order: 2; width: 100%; max-width: 560px; height: auto; aspect-ratio: 16 / 10; }
+    footer .cards {
+        order: 3;
+        width: 100%;
+        max-width: 560px;
+        height: auto;
+        margin-left: 0;
+        box-sizing: border-box;
+    }
+    footer .cards p { font-size: 16px; }
+
+    /* если список свёрстан как сетка карточек — 3 → 2 колонки */
+    .news_list {
+        padding: 0 40px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+    .news_list .cards { padding: 18px; }
+    .news_list .cards img { height: auto; aspect-ratio: 16 / 9; }
+    .news_list .cards h3 { font-size: 17px; }
+    .news_list .cards .date { font-size: 15px; padding: 16px 0 6px; }
+
+    /* если между новостями стоят разделители — убираем опасный отрицательный отступ */
+    hr { margin: 10px 40px 0 40px; }
+
+}
+
+/* ---------- <=900: планшеты ---------- */
+@media (max-width: 900px) {
+    h2 { font-size: 26px; margin-bottom: 28px; }
+    h3 { font-size: 20px; }
+    h5 { font-size: 26px; }
+
+    main .banner { margin-bottom: 44px; }
+    main .banner .carousel img { border-radius: 0 0 48px 0; }
+    main .banner .head { padding: 20px 24px 14px; }
+    main .banner h5 { font-size: 25px; }
+    main .banner p { font-size: 16px; }
+
+    main .stats { padding: 36px 24px; margin-bottom: 44px; }
+    main .stats .number { width: 104px; height: 104px; font-size: 25px; }
+    main .stats .label { font-size: 14px; }
+
+    main .ysl { margin: 0 24px 28px; gap: 14px; }
+    main .new { padding: 44px 24px; }
+    main .about div { padding: 0 24px; }
+    main .about p { font-size: 16px; }
+    main .img_line { padding: 0 24px; gap: 12px; }
+    main .data { margin: 44px 24px 0; padding-bottom: 44px; }
+    main .yslugi { margin: 0 24px; }
+    main .news_list { padding: 0 24px; }
+    main .tel { margin: 0 24px; padding: 28px 0 44px; }
+    main .tel .time .cards h3 { font-size: 19px; }
+    footer { padding: 24px 24px 4px; }
+    footer .logo img { height: 96px; }
+    footer .cards p { font-size: 15px; }
+}
+
+/* ---------- <=860: мобильная шапка с бургер-меню ---------- */
+@media (max-width: 860px) {
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+    }
+    header .logo { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    header .logo img { height: 36px; }
+    header .logo h1 { font-size: 17px; padding: 2px 0; border-bottom-width: 1px; }
+    header div { order: 2; display: flex; align-items: center; gap: 8px; }
+    header div img { width: 32px; height: 32px; }
+    header .burger { display: flex; order: 3; margin-left: 6px; }
+
+    /* Выпадающая панель меню */
+    header nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        text-align: left;
+        padding: 6px 16px 14px;
+        background-color: var(--color-primary);
+        box-shadow: 0 14px 28px rgba(27, 31, 36, 0.28);
+        border-top: 1px solid rgba(201, 168, 76, 0.35);
+    }
+    header .burger-toggle:checked ~ nav { display: block; animation: menu-in 0.25s ease; }
+    header nav a {
+        display: block;
+        padding: 13px 6px;
+        font-size: 17px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    header nav a:last-child { border-bottom: none; }
+}
+
+@keyframes menu-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- <=640: телефоны ---------- */
+@media (max-width: 640px) {
+    h2 { font-size: 22px; padding: 5px 10px; margin-bottom: 22px; }
+    h3 { font-size: 18px; }
+    h5 { font-size: 21px; }
+    main p { font-size: 16px; }
+
+    /* Шапка */
+    header { padding: 8px 12px; }
+    header .logo img { height: 32px; }
+    header .logo h1 { font-size: 15px; }
+    header div img { width: 28px; height: 28px; }
+
+    /* Баннер */
+    main .banner { margin-bottom: 32px; }
+    main .banner .head { padding: 16px 16px 12px; }
+    main .banner h5 { font-size: 20px; }
+    main .banner .carousel img { border-radius: 0 0 28px 0; }
+
+    hr { margin: 20px 16px; }
+
+    /* Кнопки — во всю ширину колонки, по ним удобнее попадать */
+    .btn {
+        display: block;
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
+        box-sizing: border-box;
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+
+    /* Секции */
+    main .stats { padding: 28px 16px; margin-bottom: 32px; }
+    main .stats .inner { gap: 10px; }
+    main .stats .card_num { padding: 14px 8px 22px; }
+    main .stats .number { width: 92px; height: 92px; font-size: 22px; margin-bottom: 10px; }
+    main .stats .label { font-size: 13px; }
+
+    main .ysl { margin: 0 16px 24px; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    main .ysl .cards { padding: 16px; }
+    main .ysl .cards img { width: 44px; height: 44px; margin-bottom: 12px; }
+
+    main .new { padding: 32px 16px; gap: 16px; }
+    main .new .cards { padding: 14px; gap: 14px; }
+    main .new .cards .list p { padding-bottom: 12px; font-size: 15px; }
+
+    main .about { padding: 24px 0; }
+    main .about div { padding: 0 16px; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; }
+    main .about div img { width: 84px; }
+    main .img_line { padding: 0 16px; gap: 10px; }
+
+    main .data { margin: 32px 16px 0; padding-bottom: 32px; }
+    main .data .time { gap: 10px; }
+    main .data .time .cards { padding: 14px; }
+    main .data .time .cards h3 { font-size: 19px; }
+    main .data .time .cards p { font-size: 14px; }
+    main .data .time .cards img { width: 44px; height: 44px; margin-bottom: 12px; }
+
+    main .otst { padding: 20px 0 32px; }
+
+    main .yslugi { margin: 0 16px; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    main .yslugi .cards { padding: 18px 14px 12px; background-size: 36px; background-position: top 12px right 12px; }
+    main .yslugi .cards h3 { font-size: 18px; padding-bottom: 12px; padding-right: 44px; }
+    main .yslugi .cards h4 { font-size: 16px; padding-top: 12px; }
+    main .yslugi .cards p { font-size: 15px; }
+
+    main .news_list { padding: 0 16px; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    main .news_list .cards { padding: 14px; }
+    main .news_list .cards h3 { font-size: 16px; }
+    main .news_list .cards .date { font-size: 14px; padding: 12px 0 6px; }
+
+    main .tel { margin: 0 16px; padding: 20px 0 32px; }
+    main .tel .time { gap: 10px; }
+    main .tel .time .cards { padding: 14px; }
+    main .tel .time .cards h3 { font-size: 18px; }
+    main .tel .time .cards p { font-size: 14px; }
+
+    main .rasp { max-width: none; padding: 0 16px 32px; }
+    main .rasp .raspisanie { padding: 16px; }
+    main .rasp .raspisanie h4 { font-size: 16px; }
+    main .rasp .raspisanie p { font-size: 15px; }
+    main .rasp .raspisanie .cent { margin: 8px 16px 16px; }
+
+    footer { padding: 20px 16px 4px; }
+    footer div { gap: 16px; }
+    footer .map { aspect-ratio: 4 / 3; }
+    footer .logo img { height: 72px; }
+    footer .logo h1 { font-size: 18px; }
+    footer .cards { padding: 14px; }
+    footer .cards p { font-size: 14px; line-height: 1.5; }
+    footer .sdw { font-size: 12px; padding-top: 12px; }
+
+    .news_list { padding: 0 16px; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .news_list .cards { padding: 14px; }
+    .news_list .cards h3 { font-size: 16px; }
+    .news_list .cards .date { font-size: 13px; padding: 12px 0 5px; }
+
+    hr { margin: 8px 16px 0 16px; }
+    main .date { font-size: 13px; }
+}
+
+/* ---------- <=420: маленькие телефоны ---------- */
+@media (max-width: 420px) {
+    h2 { font-size: 20px; }
+    main p { font-size: 15px; }
+    header .logo h1 { font-size: 14px; }
+    main .banner h5 { font-size: 18px; }
+    main .stats .number { width: 84px; height: 84px; font-size: 20px; }
+    main .stats .label { font-size: 12px; }
+    main .tel .time .cards h3 { font-size: 16px; }
+    footer .cards p { font-size: 13px; }
+}
